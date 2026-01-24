@@ -1,96 +1,89 @@
-######################################################################
-# Note, variables with no default value set will be required to be provided
-# by the user when running the module "terraform plan" or "terraform apply"
-######################################################################
-
-# Variables for Terraform Configuration
-
-################################################################
-# EC2
-################################################################
-variable "region" {
-  description = "AWS region to deploy resources"
+variable "vpc_id" {
+  description = "VPC ID for MyEcommApp in us-east-1"
   type        = string
-  default     = "eu-central-1"
+  default     = "vpc-0528dc4e6cbc1eb6c"
 }
 
-# variable "ami" {
-#   description = "The AMI ID  to use for this instance."
-#   type        = string
-#   default     = "ami-07eef52105e8a2059"
-# }
+variable "vpc_cidr" {
+  description = "CIDR block for MyEcommApp VPC in us-east-1"
+  type        = string
+  default     = "172.31.0.0/16"
+}
+
+variable "subnet_ids" {
+  description = "Subnet IDs for MyEcommApp in us-east-1"
+  type        = string
+  default     = "subnet-12345,subnet-67890"
+}
+
+variable "zone_id" {
+  description = "Route53 zone ID for MyEcommApp in us-east-1"
+  type        = string
+  default     = "Z1234567890ABC"
+}
+
+variable "account_id" {
+  description = "AWS Account ID"
+  type        = string
+  default     = "123456789012"
+}
+
+variable "ssl_cert_arn" {
+  description = "SSL certificate ARN for MyEcommApp"
+  type        = string
+  default     = "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+}
+
+variable "region" {
+  description = "AWS region"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "waf_name" {
+  description = "Name for WAF Web ACL"
+  type        = string
+  default     = "eugenekofi-waf"
+}
+
+variable "alb_name" {
+  description = "Name for Application Load Balancer"
+  type        = string
+  default     = "eugenekofi-alb"
+}
+
+variable "lb_target_group" {
+  description = "Name for Load Balancer Target Group"
+  type        = string
+  default     = "eugenekofi-tg"
+}
 
 variable "instance_type" {
-  description = "Instance type for the EC2 instance"
-  default     = "t2.micro"
-}
-
-variable "instance_name" {
-  description = "Name of EC2 instance"
-  default     = "harridee-market"
-}
-
-variable "keypair_name" {
-  description = "Name of the key pair to use for the EC2 instance"
+  description = "EC2 instance type"
   type        = string
-  default     = "Jomacs Demo"
+  default     = "t3.micro"
 }
 
 variable "instance_count" {
-  description = "The number of instances to launch."
+  description = "Number of EC2 instances"
   type        = number
   default     = 1
 }
 
-################################################################
-# VPC
-################################################################
+variable "keypair_name" {
+  description = "EC2 Key Pair name"
+  type        = string
+  default     = "eugenekofi-key"
+}
 
-# variable "vpc_id" {
-#   description = "ID of the default vpc"
-#   default     = "vpc-0528dc4e6cbc1eb6c"
-# }
+variable "instance_name" {
+  description = "Name for EC2 instances"
+  type        = string
+  default     = "eugenekofi-server"
+}
 
-################################################################
-# ROUTE 53
-################################################################
 variable "domain_name" {
-  description = "Domain name used for DNS record in Route 53"
-  default     = "market.harridee.com" # placeholder for domain name
+  description = "Domain name for Route53 record"
+  type        = string
+  default     = "eugenekofi.online"
 }
-
-################################################################
-# Load Balancer
-################################################################
-
-variable "alb_name" {
-  description = "Application Load Balancer name"
-  default     = "harridee-market-alb"
-}
-
-variable "lb_target_group" {
-  description = "Load Balancer Target group name"
-  default     = "harridee-market-lb-tg"
-}
-
-################################################################
-# Web Application Firewall (WAF)
-################################################################
-variable "waf_name" {
-  description = "WAF name"
-  default     = "harridee-market-waf"
-}
-
-################################################################
-# S3
-################################################################
-
-# variable "bucket_name" {
-#   default     = "harridee-tf-state-bucket"
-#   description = "Name of the S3 bucket for storing terraform.tfstate file"
-# }
-
-# variable "s3_bucket_key" {
-#   default     = "infrastructure/s3.tfstate"
-#   description = "Key for the S3 bucket where the Terraform state file is stored"
-# }

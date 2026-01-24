@@ -162,7 +162,7 @@ resource "aws_cloudwatch_log_metric_filter" "top_countries" {
 
   metric_transformation {
     name      = "RequestsByCountry"
-    namespace = "harridee/WAF"
+    namespace = "eugenekofi/WAF"
     value     = "1"
   }
 }
