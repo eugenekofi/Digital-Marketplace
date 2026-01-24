@@ -1,4 +1,4 @@
-# SSM Parameter Store Resources for us-east-1
+# SSM Parameter Store Resources
 resource "aws_ssm_parameter" "vpc_id" {
   name        = "/MyEcommApp/use1/vpc/vpc_id"
   type        = "String"

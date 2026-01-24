@@ -1,0 +1,10 @@
+# Run this first to create SSM parameters
+# terraform apply -target=aws_ssm_parameter.vpc_id -target=aws_ssm_parameter.vpc_cidr -target=aws_ssm_parameter.subnet_ids -target=aws_ssm_parameter.zone_id -target=aws_ssm_parameter.account_id -target=aws_ssm_parameter.ssl_cert_arn
+
+# Or create them manually with AWS CLI:
+# aws ssm put-parameter --name "/MyEcommApp/use1/vpc/vpc_id" --value "vpc-0528dc4e6cbc1eb6c" --type "String" --description "VPC ID for MyEcommApp in us-east-1"
+# aws ssm put-parameter --name "/MyEcommApp/use1/vpc/cidr_block" --value "172.31.0.0/16" --type "String" --description "CIDR block for MyEcommApp VPC in us-east-1"
+# aws ssm put-parameter --name "/MyEcommApp/use1/subnet/ids" --value "subnet-12345,subnet-67890" --type "StringList" --description "Subnet IDs for MyEcommApp in us-east-1"
+# aws ssm put-parameter --name "/MyEcommApp/use1/route53/zone/id" --value "Z1234567890ABC" --type "String" --description "Route53 zone ID for MyEcommApp in us-east-1"
+# aws ssm put-parameter --name "/global/aws/id" --value "123456789012" --type "String" --description "AWS Account ID"
+# aws ssm put-parameter --name "/MyEcommApp/ssl/ssl_cert_arn" --value "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012" --type "String" --description "SSL certificate ARN for MyEcommApp"
