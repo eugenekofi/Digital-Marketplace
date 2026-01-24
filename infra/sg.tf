@@ -26,6 +26,10 @@ resource "aws_security_group" "alb_sg" {
     tags = {
     Name = "${var.instance_name}-alb-sg"
   }
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_security_group" "E-comApp_sg" {

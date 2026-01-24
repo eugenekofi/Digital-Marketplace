@@ -42,10 +42,15 @@ resource "tls_private_key" "ec2_key" {
   rsa_bits  = 2048
 }
 
-# Create EC2 Key Pair
+# Import existing EC2 Key Pair
 resource "aws_key_pair" "ec2_key" {
   key_name   = var.keypair_name
   public_key = tls_private_key.ec2_key.public_key_openssh
+
+  lifecycle {
+    ignore_changes = [public_key]
+    prevent_destroy = true
+  }
 }
 
 # Save private key locally (optional)

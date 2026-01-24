@@ -25,6 +25,10 @@ resource "aws_lb_target_group" "tg" {
     unhealthy_threshold = 2
     matcher             = "200"
   }
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 # Attach EC2 Instance to Target Group
