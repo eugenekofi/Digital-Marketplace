@@ -17,22 +17,22 @@ data "aws_caller_identity" "current" {}
 
 # Fetching Data from SSM Parameter Store
 data "aws_ssm_parameter" "vpc_id" {
-  name            = "/MyEcommApp/usw2/vpc/vpc_id"
+  name            = "/MyEcommApp/use1/vpc/vpc_id"
   with_decryption = true
 }
 
 data "aws_ssm_parameter" "vpc_cidr" {
-  name            = "/MyEcommApp/usw2/vpc/cidr_block"
+  name            = "/MyEcommApp/use1/vpc/cidr_block"
   with_decryption = true
 }
 
 data "aws_ssm_parameter" "subnets" {
-  name            = "/MyEcommApp/usw2/subnet/ids"
+  name            = "/MyEcommApp/use1/subnet/ids"
   with_decryption = true
 }
 
 data "aws_ssm_parameter" "zone_id" {
-  name            = "/MyEcommApp/usw2/route53/zone/id"
+  name            = "/MyEcommApp/use1/route53/zone/id"
   with_decryption = true
 }
 
