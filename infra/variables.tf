@@ -17,21 +17,21 @@ variable "subnet_ids" {
 }
 
 variable "zone_id" {
-  description = "Route53 zone ID for MyEcommApp in us-east-1"
+  description = "Route53 zone ID for MyEcommApp in us-west-2"
   type        = string
-  default     = "Z1234567890ABC"
+  default     = "Z00638992HCFVRV2B1BZ1"
 }
 
 variable "account_id" {
   description = "AWS Account ID"
   type        = string
-  default     = "123456789012"
+  default     = "603246038770"
 }
 
 variable "ssl_cert_arn" {
   description = "SSL certificate ARN for MyEcommApp"
   type        = string
-  default     = "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+  default     = "arn:aws:acm:us-west-2:603246038770:certificate/12345678-1234-1234-1234-123456789012"
 }
 
 variable "region" {
