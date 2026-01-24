@@ -52,10 +52,3 @@ resource "aws_key_pair" "ec2_key" {
     prevent_destroy = true
   }
 }
-
-# Save private key locally (optional)
-resource "local_file" "private_key" {
-  content  = tls_private_key.ec2_key.private_key_pem
-  filename = "${path.module}/eugenekofi-key.pem"
-  file_permission = "0600"
-}
