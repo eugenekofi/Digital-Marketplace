@@ -55,14 +55,10 @@ resource "aws_lb_listener" "https" {
   port              = 443
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-TLS-1-2-2017-01"
-  certificate_arn   = "arn:aws:acm:us-west-2:603246038770:certificate/45357265-6517-4b0b-a0a3-00ec63ccd451"
+  certificate_arn   = aws_acm_certificate_validation.ssl_cert_validation.certificate_arn
 
   default_action {
     type = "forward"
-    forward {
-      target_group {
-        arn = aws_lb_target_group.tg.arn
-      }
-    }
+    target_group_arn = aws_lb_target_group.tg.arn
   }
 }

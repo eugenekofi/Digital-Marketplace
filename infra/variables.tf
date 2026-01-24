@@ -31,7 +31,7 @@ variable "account_id" {
 variable "ssl_cert_arn" {
   description = "SSL certificate ARN for MyEcommApp"
   type        = string
-  default     = "arn:aws:acm:us-west-2:603246038770:certificate/12345678-1234-1234-1234-123456789012"
+  default     = ""
 }
 
 variable "region" {
