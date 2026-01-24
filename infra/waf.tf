@@ -1,6 +1,3 @@
-# Fetch AWS account details dynamically
-data "aws_caller_identity" "current" {}
-
 # Define AWS WAF Web ACL
 resource "aws_wafv2_web_acl" "WafWebAcl" {
   name        = var.waf_name
