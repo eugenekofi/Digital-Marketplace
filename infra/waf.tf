@@ -139,18 +139,7 @@ resource "aws_cloudwatch_log_resource_policy" "waf_logs_policy" {
 EOT
 }
 
-# Enable WAF logging to CloudWatch
-resource "aws_wafv2_web_acl_logging_configuration" "waf_logging" {
-  log_destination_configs = ["arn:aws:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group:aws-waf-logs-${var.waf_name}"]
-  resource_arn           = aws_wafv2_web_acl.WafWebAcl.arn
-
-  depends_on = [
-    aws_cloudwatch_log_group.waf_logs,
-    aws_cloudwatch_log_resource_policy.waf_logs_policy
-  ]
-}
-
-# ✅ Create CloudWatch Metric Filter to Track Requests by Country
+# CloudWatch Metric Filter to Track Requests by Country
 resource "aws_cloudwatch_log_metric_filter" "top_countries" {
   name           = "TopCountriesRequests"
   log_group_name = aws_cloudwatch_log_group.waf_logs.name

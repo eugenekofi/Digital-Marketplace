@@ -41,23 +41,6 @@ resource "aws_lb_listener" "http" {
   protocol          = "HTTP"
 
   default_action {
-    type = "redirect"
-    redirect {
-      port        = "443"
-      protocol    = "HTTPS"
-      status_code = "HTTP_301"
-    }
-  }
-}
-
-# ALB Listener for HTTPS (port 443)
-resource "aws_lb_listener" "https" {
-  load_balancer_arn = aws_lb.eugenekofi_alb.arn
-  port              = 443
-  protocol          = "HTTPS"
-  certificate_arn   = data.aws_ssm_parameter.ssl_cert_arn.value
-
-  default_action {
     type = "forward"
     forward {
       target_group {
