@@ -1,19 +1,19 @@
 variable "vpc_id" {
-  description = "VPC ID for MyEcommApp in us-east-1"
+  description = "VPC ID for MyEcommApp in us-west-2"
   type        = string
   default     = "vpc-0318ea22faf76409d"
 }
 
 variable "vpc_cidr" {
-  description = "CIDR block for MyEcommApp VPC in us-east-1"
+  description = "CIDR block for MyEcommApp VPC in us-west-2"
   type        = string
   default     = "172.31.0.0/16"
 }
 
 variable "subnet_ids" {
-  description = "Subnet IDs for MyEcommApp in us-east-1"
-  type        = string
-  default     = "subnet-04c35f9a20b3c9578,subnet-065f3f58fa0996b20"
+  description = "Subnet IDs for MyEcommApp in us-west-2"
+  type        = list(string)
+  default     = ["subnet-04c35f9a20b3c9578", "subnet-065f3f58fa0996b20"]
 }
 
 variable "zone_id" {

@@ -5,6 +5,12 @@ resource "aws_lb" "eugenekofi_alb" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
   subnets            = split(",", data.aws_ssm_parameter.subnets.value)
+}
+
+# Associate WAF with ALB
+resource "aws_wafv2_web_acl_association" "alb_waf" {
+  resource_arn = aws_lb.eugenekofi_alb.arn
+  web_acl_arn  = aws_wafv2_web_acl.WafWebAcl.arn
 } 
 
 resource "aws_lb_target_group" "tg" {
@@ -58,7 +64,7 @@ resource "aws_lb_listener" "https" {
   certificate_arn   = aws_acm_certificate_validation.ssl_cert_validation.certificate_arn
 
   default_action {
-    type = "forward"
+    type             = "forward"
     target_group_arn = aws_lb_target_group.tg.arn
   }
 }
