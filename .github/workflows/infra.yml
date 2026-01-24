@@ -1,0 +1,54 @@
+name: AWS Infra
+
+on:
+  workflow_dispatch:
+    inputs:
+      terraform_action:
+        type: choice
+        description: Select Terraform action
+        options:
+          - apply
+          - destroy
+        required: true
+  push:
+    branches:
+      - feature
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy_infra:
+    name: Deploy AWS Infra
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: ${{ github.actor || 'default' }}-ci
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.6.6"
+
+      # ✅ Always init Terraform first
+      - name: Terraform init
+        run: terraform init
+
+      # Apply step
+      - name: Terraform apply
+        if: ${{ github.event.inputs.terraform_action == 'apply' }}
+        run: terraform apply -auto-approve
+
+      # Destroy step
+      - name: Terraform destroy
+        if: ${{ github.event.inputs.terraform_action == 'destroy' }}
+        run: terraform destroy -auto-approve
