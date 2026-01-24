@@ -1,80 +1,54 @@
-name: Deploy and Manage Infrastructure
+name: AWS Infra Deploy
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'app/**'
-      - 'docs/**'
-      - 'readme.md'
-      - '.github/workflows/app-deploy.yml'
-      - 'backend_s3_create/**'
-      - 'oidc/**'
-      - 'oidc-backup/**'
   workflow_dispatch:
     inputs:
       terraform_action:
-        description: 'Terraform Action (apply or destroy)'
-        required: true
         type: choice
+        description: Select Terraform action
         options:
           - apply
           - destroy
+        required: true
+  push:
+    branches:
+      - feature
 
 permissions:
-  id-token: write   # Required for OIDC
-  contents: read # This is required for actions/checkout
+  contents: read
+  id-token: write
 
 jobs:
   deploy_infra:
-    name: Deploy AWS Infrastructure
+    name: Deploy AWS Infra
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./infra
+        working-directory: terraform
+
     steps:
-      - name: Checkout Code/repository
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v4
 
-      - name: Debug - Print Assumed Role ARN
-        run: |
-         echo "Attempting to assume role: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.OIDC_ROLE_NAME }}"
-
-
-      # OIDC-based AWS authentication (no static AWS keys in needed in secrets).
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v5.1.1
+      - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.OIDC_ROLE_NAME }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: ${{ github.actor || 'default' }}-ci
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: ">=1.6.6"
+          terraform_version: "1.6.6"
 
-      - name: Terraform Init 
-        id: init
-        run: terraform init -upgrade
+      # ✅ Always init Terraform first
+      - name: Terraform init
+        run: terraform init
 
-      - name: Terraform Plan
-        id: plan 
-        run: terraform plan -out=tfplan
-
-      - name: Upload Terraform Plan
-        uses: actions/upload-artifact@v6
-        with:
-          name: terraform-plan
-          path: infra/tfplan
-
-      - name: Terraform Apply
-        id: apply
+      # Apply step
+      - name: Terraform apply
         if: ${{ github.event.inputs.terraform_action == 'apply' }}
-        run: terraform apply -auto-approve tfplan
+        run: terraform apply -auto-approve
 
-      - name: Terraform Destroy
-        id: destroy
+      # Destroy step
+      - name: Terraform destroy
         if: ${{ github.event.inputs.terraform_action == 'destroy' }}
         run: terraform destroy -auto-approve
-
