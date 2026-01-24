@@ -15,9 +15,3 @@ import {
   to = aws_security_group.alb_sg
   id = "sg-094e8d6bf01115ddc"
 }
-
-# Import existing EC2 security group
-import {
-  to = aws_security_group.E-comApp_sg
-  id = "sg-0c38537d918af7c0b"
-}
