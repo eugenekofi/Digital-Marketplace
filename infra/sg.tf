@@ -67,4 +67,8 @@ resource "aws_security_group" "E-comApp_sg" {
       tags = {
     Name = "${var.instance_name}-ec2-sg"
   }
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
