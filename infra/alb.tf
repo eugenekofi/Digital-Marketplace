@@ -1,5 +1,5 @@
 # Application Load Balancer
-resource "aws_lb" "E-comApp_alb" {
+resource "aws_lb" "eugenekofi_alb" {
   name               = var.alb_name
   internal           = false
   load_balancer_type = "application"
@@ -36,7 +36,7 @@ resource "aws_lb_target_group_attachment" "tg_attachment" {
 }
 
 resource "aws_lb_listener" "http" {
-  load_balancer_arn = aws_lb.E-comApp_alb.arn
+  load_balancer_arn = aws_lb.eugenekofi_alb.arn
   port              = 80
   protocol          = "HTTP"
 
@@ -52,7 +52,7 @@ resource "aws_lb_listener" "http" {
 
 # ALB Listener for HTTPS (port 443)
 resource "aws_lb_listener" "https" {
-  load_balancer_arn = aws_lb.E-comApp_alb.arn
+  load_balancer_arn = aws_lb.eugenekofi_alb.arn
   port              = 443
   protocol          = "HTTPS"
   certificate_arn   = data.aws_ssm_parameter.ssl_cert_arn.value # Reference your SSL certificate ARN here
