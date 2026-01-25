@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: 
       run:
-        working-directory: ./Digital-Marketplace/my-ecommerce-app
+        working-directory: ./my-ecommerce-app
 
     steps:
       - name: Checkout repository
@@ -44,13 +44,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: react-build
-          path: ./Digital-Marketplace/my-ecommerce-app/build
+          path: ./my-ecommerce-app/build
 
       - name: Upload audit report
         uses: actions/upload-artifact@v4
         with:
           name: audit-report
-          path: ./Digital-Marketplace/my-ecommerce-app/audit-report.json
+          path: ./my-ecommerce-app/audit-report.json
 
   download_audit_report:
     name: Download Audit Report
