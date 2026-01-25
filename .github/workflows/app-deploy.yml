@@ -148,15 +148,12 @@ jobs:
               --parameters 'commands=[
                 "cd /opt/deployment",
                 "aws s3 cp s3://pk203500-bucket/deployments/react-app-*.tar.gz .",
-                "sudo mkdir -p /var/www/ecommerce/backup",
-                "sudo cp -r /var/www/ecommerce/* /var/www/ecommerce/backup/ 2>/dev/null || true",
                 "sudo rm -rf /var/www/ecommerce/*",
                 "sudo tar -xzf react-app-*.tar.gz -C /var/www/ecommerce/",
                 "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
                 "sudo chmod -R 755 /var/www/ecommerce",
-                "sudo systemctl reload nginx",
                 "ls -la /var/www/ecommerce/",
-                "curl -s http://localhost/ | head -5",
+                "sudo systemctl reload nginx",
                 "rm -f react-app-*.tar.gz"
               ]'
           else
