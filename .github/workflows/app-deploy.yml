@@ -3,7 +3,7 @@ name: Deploy React E-commerce App
 on:
   push:
     branches:
-      - feature
+      - main
     paths:
       - 'my-ecommerce-app/**'
   workflow_dispatch:
