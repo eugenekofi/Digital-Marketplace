@@ -127,6 +127,23 @@ jobs:
           
           if [ "$SSM_STATUS" = "Online" ]; then
             echo "Using SSM deployment"
+            # First configure nginx properly
+            aws ssm send-command \
+              --instance-ids $INSTANCE_ID \
+              --document-name "AWS-RunShellScript" \
+              --parameters 'commands=[
+                "sudo mkdir -p /var/www/ecommerce",
+                "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
+                "sudo tee /etc/nginx/sites-available/ecommerce > /dev/null <<EOF\nserver {\n    listen 80;\n    server_name _;\n    root /var/www/ecommerce;\n    index index.html;\n    location / {\n        try_files \\$uri \\$uri/ /index.html;\n    }\n}\nEOF",
+                "sudo ln -sf /etc/nginx/sites-available/ecommerce /etc/nginx/sites-enabled/",
+                "sudo rm -f /etc/nginx/sites-enabled/default",
+                "sudo systemctl reload nginx"
+              ]'
+            
+            # Wait for nginx config to apply
+            sleep 10
+            
+            # Then deploy React app
             aws ssm send-command \
               --instance-ids $INSTANCE_ID \
               --document-name "AWS-RunShellScript" \
