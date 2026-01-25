@@ -1,0 +1,9 @@
+{
+  "commands": [
+    "sudo mkdir -p /var/www/ecommerce",
+    "sudo chown -R ubuntu:ubuntu /var/www/ecommerce", 
+    "echo '<h1>Ready for deployment</h1>' | sudo tee /var/www/ecommerce/index.html",
+    "sudo chmod 644 /var/www/ecommerce/index.html",
+    "sudo systemctl reload nginx"
+  ]
+}

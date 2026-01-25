@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "sudo rm -rf /var/www/ecommerce/*",
+    "echo '<!DOCTYPE html><html><head><title>Test</title></head><body><h1>Manual Deployment Test</h1><p>This works!</p></body></html>' | sudo tee /var/www/ecommerce/index.html",
+    "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
+    "sudo chmod -R 755 /var/www/ecommerce",
+    "ls -la /var/www/ecommerce/",
+    "sudo systemctl reload nginx"
+  ]
+}
