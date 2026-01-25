@@ -157,6 +157,8 @@ jobs:
                 "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
                 "sudo chmod -R 755 /var/www/ecommerce",
                 "sudo systemctl reload nginx",
+                "ls -la /var/www/ecommerce/",
+                "curl -s http://localhost/ | head -5",
                 "rm -f react-app-*.tar.gz"
               ]'
           else
