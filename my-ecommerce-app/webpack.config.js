@@ -1,6 +1,5 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const ImageMinimizerPlugin = require('image-minimizer-webpack-plugin');
 
 module.exports = {
   mode: 'production',
@@ -35,47 +34,13 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: './public/index.html',
     }),
-    new ImageMinimizerPlugin({
-      minimizer: {
-        implementation: ImageMinimizerPlugin.sharpMinify,
-        options: {
-          encodeOptions: {
-            jpeg: {
-              quality: 5,
-              progressive: true,
-            },
-            png: {
-              quality: 5,
-              compressionLevel: 9,
-            },
-          },
-          resize: {
-            width: 300,
-            height: 240,
-            fit: 'inside',
-          },
-        },
-      },
-    }),
   ],
   optimization: {
     splitChunks: {
       chunks: 'all',
-      cacheGroups: {
-        vendor: {
-          test: /[\\/]node_modules[\\/]/,
-          name: 'vendors',
-          chunks: 'all',
-        },
-      },
     },
-    minimizer: [
-      '...',
-    ],
   },
   performance: {
-    maxAssetSize: 500000,
-    maxEntrypointSize: 500000,
     hints: false,
   },
   devServer: {

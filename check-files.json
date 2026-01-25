@@ -1,0 +1,9 @@
+{
+  "commands": [
+    "ls -la /var/www/ecommerce/",
+    "sudo find /var/www/ecommerce -type f -name '*.html'",
+    "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
+    "sudo chmod -R 755 /var/www/ecommerce",
+    "sudo find /var/www/ecommerce -name 'index.html' -exec ls -la {} \\;"
+  ]
+}
