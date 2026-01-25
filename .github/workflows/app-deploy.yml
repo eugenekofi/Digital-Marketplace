@@ -54,6 +54,24 @@ jobs:
           name: audit-report
           path: ./my-ecommerce-app/audit-report.json
 
+  download_audit_report:
+    name: Download Audit Report
+    runs-on: ubuntu-latest
+    needs: security_scan
+
+    steps:
+      - name: Download audit report
+        uses: actions/download-artifact@v4
+        with:
+          name: audit-report
+          path: ./audit
+
+      - name: Review Security Findings
+        run: |
+          echo "📋 Security Audit Report:"
+          cat ./audit/audit-report.json
+          echo "✅ Audit report processed"
+
   deploy:
     name: Deploy to EC2
     environment: production
@@ -72,12 +90,6 @@ jobs:
         with:
           name: react-build
           path: ./build
-
-      - name: Download audit report
-        uses: actions/download-artifact@v4
-        with:
-          name: audit-report
-          path: ./audit
 
       - name: Get EC2 instance IP
         id: get-ec2-ip
