@@ -73,6 +73,12 @@ jobs:
           name: react-build
           path: ./build
 
+      - name: Download audit report
+        uses: actions/download-artifact@v4
+        with:
+          name: audit-report
+          path: ./audit
+
       - name: Get EC2 instance IP
         id: get-ec2-ip
         run: |
@@ -88,7 +94,7 @@ jobs:
           tar -czf ../react-app-$(date +%Y%m%d-%H%M%S).tar.gz *
           cd ..
 
-      - name: Deploy to EC2 using SSM
+      - name: Deploy to EC2
         env:
           EC2_IP: ${{ steps.get-ec2-ip.outputs.ec2_ip }}
         run: |
@@ -101,19 +107,31 @@ jobs:
           # Upload file to S3 temporarily
           aws s3 cp react-app-*.tar.gz s3://pk203500-bucket/deployments/
           
-          # Deploy via SSM
-          aws ssm send-command \
-            --instance-ids $INSTANCE_ID \
-            --document-name "AWS-RunShellScript" \
-            --parameters 'commands=[
-              "cd /opt/deployment",
-              "aws s3 cp s3://pk203500-bucket/deployments/react-app-*.tar.gz .",
-              "sudo mkdir -p /var/www/ecommerce/backup",
-              "sudo cp -r /var/www/ecommerce/* /var/www/ecommerce/backup/ 2>/dev/null || true",
-              "sudo rm -rf /var/www/ecommerce/*",
-              "sudo tar -xzf react-app-*.tar.gz -C /var/www/ecommerce/",
-              "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
-              "sudo chmod -R 755 /var/www/ecommerce",
-              "sudo systemctl reload nginx",
-              "rm -f react-app-*.tar.gz"
-            ]'
+          # Check if instance is SSM-ready
+          SSM_STATUS=$(aws ssm describe-instance-information \
+            --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+            --query "InstanceInformationList[0].PingStatus" \
+            --output text 2>/dev/null || echo "NotFound")
+          
+          if [ "$SSM_STATUS" = "Online" ]; then
+            echo "Using SSM deployment"
+            aws ssm send-command \
+              --instance-ids $INSTANCE_ID \
+              --document-name "AWS-RunShellScript" \
+              --parameters 'commands=[
+                "cd /opt/deployment",
+                "aws s3 cp s3://pk203500-bucket/deployments/react-app-*.tar.gz .",
+                "sudo mkdir -p /var/www/ecommerce/backup",
+                "sudo cp -r /var/www/ecommerce/* /var/www/ecommerce/backup/ 2>/dev/null || true",
+                "sudo rm -rf /var/www/ecommerce/*",
+                "sudo tar -xzf react-app-*.tar.gz -C /var/www/ecommerce/",
+                "sudo chown -R ubuntu:ubuntu /var/www/ecommerce",
+                "sudo chmod -R 755 /var/www/ecommerce",
+                "sudo systemctl reload nginx",
+                "rm -f react-app-*.tar.gz"
+              ]'
+          else
+            echo "SSM not available, deployment requires infrastructure update"
+            echo "Please apply Terraform changes to add IAM role and SSM agent"
+            exit 1
+          fi
