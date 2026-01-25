@@ -12,6 +12,9 @@ data "aws_ami" "ubuntu" {
     }
 }
 
+# Get current AWS account ID
+data "aws_caller_identity" "current" {}
+
 # Fetching Data from SSM Parameter Store
 data "aws_ssm_parameter" "vpc_id" {
   name            = "/MyEcommApp/use1/vpc/vpc_id"

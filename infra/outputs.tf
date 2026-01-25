@@ -2,39 +2,27 @@
 output "security_group_id" {
   description = "The ID of the created security group"
   value       = aws_security_group.E-comApp_sg.id
-  # sensitive = false
 }
-
-# output "instance_ids" {
-#   description = "The ID of the created EC2 instance"
-#   value       = [for instance in aws_instance.E-comApp_server : instance.id]
-#   sensitive   = true
-# }
-
-# output "instance_public_ips" {
-#   description = "The public IP of the created EC2 instance"
-#   value       = [for instance in aws_instance.E-comApp_server : instance.public_ip]
-#   sensitive   = true
-# }
 
 # Output the ID of the Ubuntu AMI
 output "ubuntu_ami_id" {
   value = data.aws_ami.ubuntu.id
-  # sensitive = false
 }
 
-############## Output to verify the ssm parameters ##############
-# output "vpc_id" {
-#   value = data.aws_ssm_parameter.vpc_id.value
-#   sensitive   = true
-# }
+# Output SSL certificate ARN
+output "ssl_certificate_arn" {
+  description = "ARN of the SSL certificate"
+  value       = aws_acm_certificate_validation.ssl_cert_validation.certificate_arn
+}
 
-# output "vpc_cidr" {
-#   value = data.aws_ssm_parameter.vpc_cidr.value
-#   sensitive   = true
-# }
+# Output ALB DNS name
+output "alb_dns_name" {
+  description = "DNS name of the Application Load Balancer"
+  value       = aws_lb.eugenekofi_alb.dns_name
+}
 
-# output "ssl_cert" {
-#   value = data.aws_ssm_parameter.ssl_cert_arn.value
-#   sensitive   = true
-# }
+# Output website URL
+output "website_url" {
+  description = "Website URL"
+  value       = "https://${var.domain_name}"
+}

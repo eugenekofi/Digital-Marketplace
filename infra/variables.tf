@@ -1,43 +1,43 @@
 variable "vpc_id" {
-  description = "VPC ID for MyEcommApp in us-east-1"
+  description = "VPC ID for MyEcommApp in us-west-2"
   type        = string
-  default     = "vpc-0528dc4e6cbc1eb6c"
+  default     = "vpc-0318ea22faf76409d"
 }
 
 variable "vpc_cidr" {
-  description = "CIDR block for MyEcommApp VPC in us-east-1"
+  description = "CIDR block for MyEcommApp VPC in us-west-2"
   type        = string
   default     = "172.31.0.0/16"
 }
 
 variable "subnet_ids" {
-  description = "Subnet IDs for MyEcommApp in us-east-1"
-  type        = string
-  default     = "subnet-12345,subnet-67890"
+  description = "Subnet IDs for MyEcommApp in us-west-2"
+  type        = list(string)
+  default     = ["subnet-04c35f9a20b3c9578", "subnet-065f3f58fa0996b20"]
 }
 
 variable "zone_id" {
-  description = "Route53 zone ID for MyEcommApp in us-east-1"
+  description = "Route53 zone ID for MyEcommApp in us-west-2"
   type        = string
-  default     = "Z1234567890ABC"
+  default     = "Z00638992HCFVRV2B1BZ1"
 }
 
 variable "account_id" {
   description = "AWS Account ID"
   type        = string
-  default     = "123456789012"
+  default     = "603246038770"
 }
 
 variable "ssl_cert_arn" {
   description = "SSL certificate ARN for MyEcommApp"
   type        = string
-  default     = "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012"
+  default     = ""
 }
 
 variable "region" {
   description = "AWS region"
   type        = string
-  default     = "us-east-1"
+  default     = "us-west-2"
 }
 
 variable "waf_name" {
